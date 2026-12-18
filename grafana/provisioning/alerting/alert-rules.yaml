@@ -129,9 +129,9 @@
               },
               "datasourceUid": "grafanacloud-prom",
               "model": {
-                "expr": "sum by (instance) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\",code=~\"4..\",code!=\"403\"}[5m])) / sum by (instance) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\"}[5m]))",
+                "expr": "sum by (instance, host) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\",host=\"www.fossic.org\",code=~\"4..\",code!=\"403\"}[5m])) / sum by (instance, host) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\",host=\"www.fossic.org\"}[5m]))",
                 "intervalMs": 1000,
-                "legendFormat": "{{instance}}",
+                "legendFormat": "{{instance}} {{host}}",
                 "maxDataPoints": 43200,
                 "refId": "A"
               }
@@ -145,9 +145,9 @@
               },
               "datasourceUid": "grafanacloud-prom",
               "model": {
-                "expr": "sum by (instance) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\"}[5m]))",
+                "expr": "sum by (instance, host) (rate(caddy_http_request_duration_seconds_count{job=\"integrations/caddy\",handler=\"subroute\",host=\"www.fossic.org\"}[5m]))",
                 "intervalMs": 1000,
-                "legendFormat": "{{instance}} total",
+                "legendFormat": "{{instance}} {{host}} total",
                 "maxDataPoints": 43200,
                 "refId": "D"
               }
@@ -214,8 +214,8 @@
           "for": "5m",
           "keepFiringFor": "0s",
           "annotations": {
-            "description": "Caddy on {{ $labels.instance }} has 4xx error ratio (excluding 403) above 25% with traffic > 1 req/s, sustained for 5 minutes. 403 is excluded because bots crawling Discuz action links generate large volumes of expected 403 responses. Check for broken clients, misconfigured routes, or auth issues.",
-            "summary": "High 4xx error rate on {{ $labels.instance }}"
+            "description": "Caddy for {{ $labels.host }} on {{ $labels.instance }} has 4xx error ratio (excluding 403) above 25% with traffic > 1 req/s, sustained for 5 minutes. 403 is excluded because bots crawling Discuz action links generate large volumes of expected 403 responses. Check for broken clients, misconfigured routes, or auth issues.",
+            "summary": "High 4xx error rate for {{ $labels.host }} on {{ $labels.instance }}"
           },
           "labels": {
             "severity": "warning",
