@@ -31,7 +31,6 @@
 		cn-sz-nn {$INGEST_HASH_CN_SZ_NN}
 		us-sv-nn {$INGEST_HASH_US_SV_NN}
 		us-or-nn {$INGEST_HASH_US_OR_NN}
-		us-va-docker {$INGEST_HASH_US_VA_DOCKER}
 		cn-hk-fossic {$INGEST_HASH_CN_HK_FOSSIC}
 	}
 }
