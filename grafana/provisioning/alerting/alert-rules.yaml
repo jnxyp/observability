@@ -2686,6 +2686,182 @@
           "isPaused": false
         }
       ]
+    },
+    {
+      "orgId": 1,
+      "name": "fossic-snapshots",
+      "folder": "Operations",
+      "interval": "1m",
+      "rules": [
+        {
+          "uid": "fossic-mods-snapshot-stale",
+          "title": "Fossic Mod Snapshot Stale",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "instant",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "grafanacloud-logs",
+              "model": {
+                "expr": "sum(count_over_time({job=\"integrations/docker\",instance=\"cn-hk-fossic.jnxyp.net\",container=\"fossic-api-fossic-api-1\"} |= \"SnapshotCache mods 刷新完成\" [10m])) or vector(0)",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "queryType": "instant",
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "reducer": "last",
+                "refId": "B",
+                "settings": {
+                  "mode": "dropNN"
+                },
+                "type": "reduce"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        1
+                      ],
+                      "type": "lt"
+                    }
+                  }
+                ],
+                "expression": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Alerting",
+          "for": "2m",
+          "keepFiringFor": "0s",
+          "annotations": {
+            "description": "No successful Mod snapshot refresh was logged in the last 10 minutes. The API may still return HTTP 200 with stale data. Check cache.mods.last_updated at https://api.fossic.org/status, fossic-api-fossic-api-1 refresh errors, database connectivity and Alloy/Loki log delivery.",
+            "summary": "Fossic Mod snapshot refresh missing on cn-hk-fossic.jnxyp.net"
+          },
+          "labels": {
+            "severity": "warning",
+            "team": "ops",
+            "instance": "cn-hk-fossic.jnxyp.net",
+            "snapshot": "mods"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "fossic-games-snapshot-stale",
+          "title": "Fossic Game Snapshot Stale",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "instant",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "grafanacloud-logs",
+              "model": {
+                "expr": "sum(count_over_time({job=\"integrations/docker\",instance=\"cn-hk-fossic.jnxyp.net\",container=\"fossic-api-fossic-api-1\"} |= \"SnapshotCache games 刷新完成\" [10m])) or vector(0)",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "queryType": "instant",
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "reducer": "last",
+                "refId": "B",
+                "settings": {
+                  "mode": "dropNN"
+                },
+                "type": "reduce"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        1
+                      ],
+                      "type": "lt"
+                    }
+                  }
+                ],
+                "expression": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Alerting",
+          "for": "2m",
+          "keepFiringFor": "0s",
+          "annotations": {
+            "description": "No successful Game snapshot refresh was logged in the last 10 minutes. The API may still return HTTP 200 with stale data. Check cache.games.last_updated at https://api.fossic.org/status, fossic-api-fossic-api-1 refresh errors, database connectivity and Alloy/Loki log delivery.",
+            "summary": "Fossic Game snapshot refresh missing on cn-hk-fossic.jnxyp.net"
+          },
+          "labels": {
+            "severity": "warning",
+            "team": "ops",
+            "instance": "cn-hk-fossic.jnxyp.net",
+            "snapshot": "games"
+          },
+          "isPaused": false
+        }
+      ]
     }
   ],
   "deleteRules": [
